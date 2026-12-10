@@ -1,0 +1,5 @@
+﻿NAME                         IMAGE                      COMMAND           SERVICE    CREATED         STATUS         PORTS
+lab2-saja-part1-catalog1-1   lab2-saja-part1-catalog1   "python app.py"   catalog1   3 minutes ago   Up 3 minutes   127.0.0.1:5201->5001/tcp
+lab2-saja-part1-catalog2-1   lab2-saja-part1-catalog2   "python app.py"   catalog2   3 minutes ago   Up 3 minutes   127.0.0.1:5202->5001/tcp
+lab2-saja-part1-order1-1     lab2-saja-part1-order1     "python app.py"   order1     3 minutes ago   Up 3 minutes   127.0.0.1:5203->5003/tcp
+lab2-saja-part1-order2-1     lab2-saja-part1-order2     "python app.py"   order2     3 minutes ago   Up 3 minutes   127.0.0.1:5204->5003/tcp

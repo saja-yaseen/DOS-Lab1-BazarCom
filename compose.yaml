@@ -1,46 +1,77 @@
-
-services:
-  catalog:
+﻿services:
+  catalog1:
     build:
       context: .
       args:
         SERVICE: catalog
     environment:
+      REPLICA_NAME: catalog1
+      ROLE: primary
       DB_PATH: /data/catalog.db
+      BACKUP_URLS: http://catalog2:5001
+      FRONTEND_URL: ""
     ports:
-      - "127.0.0.1:5101:5001"
+      - "127.0.0.1:5201:5001"
     volumes:
-      - catalog_data:/data
+      - catalog1_data:/data
 
-  order:
+  catalog2:
+    build:
+      context: .
+      args:
+        SERVICE: catalog
+    environment:
+      REPLICA_NAME: catalog2
+      ROLE: backup
+      DB_PATH: /data/catalog.db
+      PRIMARY_URL: http://catalog1:5001
+      FRONTEND_URL: ""
+    ports:
+      - "127.0.0.1:5202:5001"
+    volumes:
+      - catalog2_data:/data
+    depends_on:
+      - catalog1
+
+  order1:
     build:
       context: .
       args:
         SERVICE: order
     environment:
+      REPLICA_NAME: order1
       DB_PATH: /data/orders.db
-      CATALOG_URL: http://catalog:5001
+      CATALOG_URLS: http://catalog1:5001,http://catalog2:5001
+      PEER_URLS: http://order2:5003
     ports:
-      - "127.0.0.1:5103:5003"
+      - "127.0.0.1:5203:5003"
     volumes:
-      - order_data:/data
+      - order1_data:/data
     depends_on:
-      - catalog
+      - catalog1
+      - catalog2
 
-  frontend:
+  order2:
     build:
       context: .
       args:
-        SERVICE: frontend
+        SERVICE: order
     environment:
-      CATALOG_URL: http://catalog:5001
-      ORDER_URL: http://order:5003
+      REPLICA_NAME: order2
+      DB_PATH: /data/orders.db
+      CATALOG_URLS: http://catalog2:5001,http://catalog1:5001
+      PEER_URLS: http://order1:5003
     ports:
-      - "127.0.0.1:5100:5000"
+      - "127.0.0.1:5204:5003"
+    volumes:
+      - order2_data:/data
     depends_on:
-      - catalog
-      - order
+      - catalog1
+      - catalog2
 
 volumes:
-  catalog_data:
-  order_data:
+  catalog1_data:
+  catalog2_data:
+  order1_data:
+  order2_data:
+
