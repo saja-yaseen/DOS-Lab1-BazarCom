@@ -1,0 +1,48 @@
+﻿catalog1-1  |  * Serving Flask app 'app'
+order1-1    |  * Serving Flask app 'app'
+catalog1-1  |  * Debug mode: off
+order2-1    |  * Serving Flask app 'app'
+catalog2-1  | [catalog2] synced 7 books from primary
+catalog1-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+order1-1    |  * Debug mode: off
+order1-1    | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+catalog2-1  |  * Serving Flask app 'app'
+order1-1    |  * Running on all addresses (0.0.0.0)
+order1-1    |  * Running on http://127.0.0.1:5003
+catalog2-1  |  * Debug mode: off
+catalog2-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+catalog2-1  |  * Running on all addresses (0.0.0.0)
+order2-1    |  * Debug mode: off
+catalog2-1  |  * Running on http://127.0.0.1:5001
+catalog2-1  |  * Running on http://172.22.0.3:5001
+order2-1    | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+order1-1    |  * Running on http://172.22.0.4:5003
+order1-1    | [33mPress CTRL+C to quit[0m
+catalog1-1  |  * Running on all addresses (0.0.0.0)
+order2-1    |  * Running on all addresses (0.0.0.0)
+catalog1-1  |  * Running on http://127.0.0.1:5001
+catalog2-1  | [33mPress CTRL+C to quit[0m
+catalog1-1  |  * Running on http://172.22.0.2:5001
+catalog1-1  | [33mPress CTRL+C to quit[0m
+order1-1    | bought book RPCs for Noobs
+catalog1-1  | 172.22.0.3 - - [10/Dec/2026 23:00:28] "GET /books HTTP/1.1" 200 -
+order1-1    | [order1] order_id=dc8bd1249e32, book_id=2, quantity=1, peers_synced=1
+catalog1-1  | 172.22.0.1 - - [10/Dec/2026 23:01:47] "GET /info/2 HTTP/1.1" 200 -
+catalog2-1  | 172.22.0.1 - - [10/Dec/2026 23:01:48] "GET /info/2 HTTP/1.1" 200 -
+catalog1-1  | 172.22.0.4 - - [10/Dec/2026 23:01:53] "GET /info/2 HTTP/1.1" 200 -
+order2-1    |  * Running on http://127.0.0.1:5003
+catalog2-1  | 172.22.0.2 - - [10/Dec/2026 23:01:53] "GET /health HTTP/1.1" 200 -
+order2-1    |  * Running on http://172.22.0.5:5003
+catalog2-1  | [catalog2] replicated book 2 -> price=50.0, quantity=4
+order2-1    | [33mPress CTRL+C to quit[0m
+catalog1-1  | [catalog1] book 2 -> price=50.0, quantity=4, synced=1/1
+order2-1    | 172.22.0.4 - - [10/Dec/2026 23:01:53] "GET /health HTTP/1.1" 200 -
+catalog1-1  | 172.22.0.4 - - [10/Dec/2026 23:01:53] "PATCH /update/2 HTTP/1.1" 200 -
+order2-1    | [order2] replicated order dc8bd1249e32 from order1
+catalog2-1  | 172.22.0.2 - - [10/Dec/2026 23:01:53] "PUT /replica/update/2 HTTP/1.1" 200 -
+order2-1    | 172.22.0.4 - - [10/Dec/2026 23:01:53] "POST /replica/orders HTTP/1.1" 200 -
+catalog2-1  | 172.22.0.1 - - [10/Dec/2026 23:01:58] "GET /info/2 HTTP/1.1" 200 -
+order2-1    | 172.22.0.1 - - [10/Dec/2026 23:02:00] "GET /orders HTTP/1.1" 200 -
+order1-1    | 172.22.0.1 - - [10/Dec/2026 23:01:53] "POST /purchase/2 HTTP/1.1" 200 -
+order1-1    | 172.22.0.1 - - [10/Dec/2026 23:01:58] "GET /orders HTTP/1.1" 200 -
+catalog1-1  | 172.22.0.1 - - [10/Dec/2026 23:01:58] "GET /info/2 HTTP/1.1" 200 -
