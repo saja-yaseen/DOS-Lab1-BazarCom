@@ -1,0 +1,5 @@
+﻿"Operation","Cache","Samples","Average_ms","Minimum_ms","Maximum_ms"
+"Query","Without Cache","100","16.444","5.585","35.461"
+"Query","With Cache","100","12.104","3.19","33.476"
+"Purchase","Without Cache","5","76.845","53.58","100.709"
+"Purchase","With Cache","5","68.93","56.936","78.714"

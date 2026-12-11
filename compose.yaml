@@ -9,7 +9,7 @@
       ROLE: primary
       DB_PATH: /data/catalog.db
       BACKUP_URLS: http://catalog2:5001
-      FRONTEND_URL: ""
+      FRONTEND_URL: http://frontend:5000
     ports:
       - "127.0.0.1:5201:5001"
     volumes:
@@ -25,7 +25,7 @@
       ROLE: backup
       DB_PATH: /data/catalog.db
       PRIMARY_URL: http://catalog1:5001
-      FRONTEND_URL: ""
+      FRONTEND_URL: http://frontend:5000
     ports:
       - "127.0.0.1:5202:5001"
     volumes:
@@ -69,9 +69,26 @@
       - catalog1
       - catalog2
 
+  frontend:
+    build:
+      context: .
+      args:
+        SERVICE: frontend
+    environment:
+      CATALOG_URLS: http://catalog1:5001,http://catalog2:5001
+      ORDER_URLS: http://order1:5003,http://order2:5003
+      CACHE_SIZE: "5"
+      CACHE_ENABLED: "true"
+    ports:
+      - "127.0.0.1:5200:5000"
+    depends_on:
+      - catalog1
+      - catalog2
+      - order1
+      - order2
+
 volumes:
   catalog1_data:
   catalog2_data:
   order1_data:
   order2_data:
-

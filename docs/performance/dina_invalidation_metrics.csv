@@ -1,0 +1,8 @@
+﻿"Metric","Latency_ms"
+"Initial Invalidation","10.73"
+"Database Write","0.629"
+"Replication","21.797"
+"Final Invalidation","2.032"
+"Primary Invalidation Overhead","12.762"
+"Lookup After Invalidation MISS","25.794"
+"Subsequent Lookup HIT","37.653"
