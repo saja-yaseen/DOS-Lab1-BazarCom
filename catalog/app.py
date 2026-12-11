@@ -100,7 +100,7 @@ def elapsed_ms(started):
     return round((time.perf_counter() - started) * 1000, 3)
 
 
-def invalidate_cache(item_id):
+def invalidate_cache(item_id, phase="invalidate"):
     started = time.perf_counter()
 
     if not FRONTEND_URL:
@@ -109,6 +109,7 @@ def invalidate_cache(item_id):
     try:
         response = requests.post(
             f"{FRONTEND_URL}/cache/invalidate/{item_id}",
+            json={"phase": phase},
             timeout=2
         )
         response.raise_for_status()
@@ -290,7 +291,7 @@ def update(item_id):
             except requests.RequestException:
                 return jsonify({"error": "Catalog replica unavailable", "committed": False}), 503
 
-        invalidate_ms, invalidated = invalidate_cache(item_id)
+        invalidate_ms, invalidated = invalidate_cache(item_id, "begin")
         if not invalidated:
             return jsonify({"error": "Cache invalidation failed", "committed": False}), 503
 
@@ -302,7 +303,8 @@ def update(item_id):
         synced = replicate_to_backups(item_id, new_price, new_quantity)
         replicate_ms = elapsed_ms(started)
 
-        final_invalidate_ms, final_invalidated = invalidate_cache(item_id)
+        final_phase = "end" if len(synced) == len(BACKUP_URLS) else "failed"
+        final_invalidate_ms, final_invalidated = invalidate_cache(item_id, final_phase)
         if len(synced) != len(BACKUP_URLS) or not final_invalidated:
             # Local write is durable. Do not claim success or encourage retry.
             return jsonify({
